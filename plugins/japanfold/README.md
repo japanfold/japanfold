@@ -8,7 +8,7 @@ embed sequences from your AI agent, via the
 **No local GPU.** The models run on Tenstorrent in Japan:
 
 <!-- slot models.names -->
-Structures: Boltz-2, ESMFold-2, OpenFold3, OpenBind-0, RoseTTAFold3, OpenDDE, AF2-IG and Mol-1. Design: BoltzGen, RFdiffusion3, PXDesign and RFD4-Proteina. Embeddings: ESMC and SaProt.
+Structures: Boltz-2, ESMFold-2, OpenFold3, OpenBind-0, RoseTTAFold3, OpenDDE, OpenDDE v2, AF2-IG and Mol-1. Design: BoltzGen, RFdiffusion3, PXDesign and RFD4-Proteina. Embeddings: ESMC and SaProt.
 <!-- /slot -->
 
 Agents can call the API directly, no install needed:

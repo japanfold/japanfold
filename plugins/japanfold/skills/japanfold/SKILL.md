@@ -2,7 +2,7 @@
 name: japanfold
 # slot skill.description
 description: >-
-  Predict 3D biomolecular structures and binding affinity (Boltz-2, ESMFold-2, OpenFold3, OpenBind-0, RoseTTAFold3, OpenDDE, AF2-IG and Mol-1), score a designed
+  Predict 3D biomolecular structures and binding affinity (Boltz-2, ESMFold-2, OpenFold3, OpenBind-0, RoseTTAFold3, OpenDDE, OpenDDE v2, AF2-IG and Mol-1), score a designed
   binder against its target, design de-novo binders and proteins (BoltzGen, RFdiffusion3, PXDesign and RFD4-Proteina), scaffold a
   functional motif around a pasted structure, and compute protein-language-model
   embeddings (ESMC and SaProt) via JapanFold, a hosted, Tenstorrent-accelerated HTTP API in Japan.
@@ -29,7 +29,7 @@ allowed-tools:
 JapanFold runs these models on Tenstorrent hardware behind an HTTP API hosted in Japan:
 
 <!-- slot models.names -->
-Structures: Boltz-2, ESMFold-2, OpenFold3, OpenBind-0, RoseTTAFold3, OpenDDE, AF2-IG and Mol-1. Design: BoltzGen, RFdiffusion3, PXDesign and RFD4-Proteina. Embeddings: ESMC and SaProt.
+Structures: Boltz-2, ESMFold-2, OpenFold3, OpenBind-0, RoseTTAFold3, OpenDDE, OpenDDE v2, AF2-IG and Mol-1. Design: BoltzGen, RFdiffusion3, PXDesign and RFD4-Proteina. Embeddings: ESMC and SaProt.
 <!-- /slot -->
 
 You call it as an async job
@@ -222,6 +222,7 @@ The models (`model`), as `GET /v1/models` lists them:
 - `rf3` (RoseTTAFold3, each chain 4 residues or more, up to 1600 residues, MSA on by default): The Baker lab's RoseTTAFold3, running fully on-device. Folds multi-chain complexes of proteins, RNA, DNA and small-molecule ligands, using a multiple-sequence alignment by default (turn it off to fold single-sequence). Structure only: no binding affinity, and no covalent modifications or binding constraints from this input format. For those use Boltz-2.
 - `opendde` (OpenDDE · General, up to 1536 residues, MSA on by default): OpenDDE with its general protein-complex checkpoint. Co-folds multi-chain protein complexes on the Protenix-v2 stack plus a structural-token expander, using an MSA by default. Protein-only (no ligands, nucleic acids or affinity). For binding affinity, use Boltz-2; for ligands or DNA/RNA, use Boltz-2.
 - `opendde-abag` (OpenDDE · Antibody-Antigen, up to 1536 residues, MSA on by default): OpenDDE with its antibody-antigen checkpoint selected. Co-folds an antibody (Fab heavy/light) with its antigen on the Protenix-v2 stack, using an MSA by default. Protein-only, no affinity. Accuracy is verified to match the reference OpenDDE implementation: strong on standard antibody-antigen complexes, and it shares the reference's own limitation on some hard targets (a checkpoint characteristic, not a port defect), so don't expect uniformly high accuracy on every antibody-antigen input.
+- `opendde-v2` (OpenDDE v2, up to 1024 residues, MSA on by default): OpenDDE v2 from Aureka Biotechnologies. Co-folds complexes of protein, DNA, RNA, ligands and ions, using an MSA by default. No binding affinity: for that, use Boltz-2.
 - `af2ig` (AF2-IG, up to 1024 residues, MSA never): AlphaFold2 initial-guess, the filter a binder-design pipeline uses to tell a real design from a plausible one. Give it a design you already have, meaning a structure carrying the target chain and the binder backbone plus the binder's sequence. It re-predicts the complex from those coordinates and reports ipTM and interface pAE for the interface. Paste it as `target:` (with the structure inline) and `binder:`; a chain list is a different input and it is refused. No alignment and no sampling: the same input gives the same answer. It runs Google DeepMind's AlphaFold2 parameters (params_model_1_ptm, 2022-12-06 release), licensed under CC BY 4.0.
 - `mol1` (Mol-1, up to 1024 residues, MSA on by default): Mol-1, model by Molence. Predicts the 3D structure of complexes of proteins, DNA, RNA and small molecules (CCD codes or SMILES). It is derived from Protenix with a wider pair track and runs fully on-device. Uses a multiple-sequence alignment by default (turn it off to fold single-sequence). Reports pLDDT, pTM, ipTM and PAE. For binding affinity, use Boltz-2.
 <!-- /slot -->
