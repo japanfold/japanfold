@@ -525,6 +525,42 @@ side = json.load(open("t1_pae.json")); m = np.load("t1_pae.npz")
 pae = m["pae"]; contacts = m["contact_probs"] if "contact_probs" in side["arrays"] else None
 ```
 
+## Predict cell perturbations
+
+Use `cellgemma` (`google/cellgemma-e4b`, Apache-2.0, research use only) to predict single-cell
+gene expression shifts (`+GENE`/`-GENE`) and optional continuous expression profiles via
+`POST /v1/perturbations` (or `POST /v1/jobs` with `"model": "cellgemma"`).
+
+Supported intervention types:
+- Small molecules: `drug_name`, optional `smiles`, `concentration`
+- CRISPR knockdowns: `gene_knockdown`
+- Cytokines: `cytokine`
+- Clinical treatments: `treatment`
+
+Specify a control cell with `control_dataset` (`tahoe`, `k562`, `rpe1`, `jurkat`, `hepg2`, `pbmc`)
+plus `cell_idx`, or inline `cell_input` (`.json`/`.csv`/`.h5ad`). Set `decoder` to one of the 13
+assay decoders in `GET /v1/models` or `null` for ranked gene shifts only. Batch screening accepts a
+`requests` array (up to `max_perturb_requests`, default 64).
+
+```bash
+curl -sS -X POST https://api.japanfold.aiand.com/v1/perturbations \
+  -H "Authorization: Bearer $JAPANFOLD_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "cellgemma",
+    "control_dataset": "tahoe",
+    "cell_idx": 0,
+    "requests": [
+      {"id": "tram_50nm", "drug_name": "Trametinib", "concentration": "0.05 uM"},
+      {"id": "tp53_kd", "gene_knockdown": "TP53"}
+    ],
+    "decoder": "tahoe",
+    "params": {"temperature": 0.7, "seed": 42}
+  }'
+```
+
+Finished jobs return `perturb_results.json` and `perturb_summary.csv`.
+
 ## Limits & notes
 
 - The one size limit is **each model's residue ceiling per structure**, the
