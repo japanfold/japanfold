@@ -537,7 +537,7 @@ Supported intervention types:
 - Cytokines: `cytokine`
 - Clinical treatments: `treatment`
 
-Specify a control cell with `control_dataset` (`tahoe`, `k562`, `rpe1`, `jurkat`, `hepg2`, `pbmc`)
+Specify a control cell with `control_dataset` (`tahoe`, `k562`)
 plus `cell_idx`, or inline `cell_input` (`.json`/`.csv`/`.h5ad`). Set `decoder` to one of the 13
 assay decoders in `GET /v1/models` or `null` for ranked gene shifts only. Batch screening accepts a
 `requests` array (up to `max_perturb_requests`, default 64).
