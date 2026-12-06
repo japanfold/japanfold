@@ -540,7 +540,7 @@ gene expression shifts (`+GENE`/`-GENE`) and optional continuous expression prof
 `POST /v1/perturbations` (or `POST /v1/jobs` with `"model": "cellgemma"`).
 
 Supported intervention types:
-- Small molecules: `drug_name`, optional `smiles`, `concentration`
+- Small molecules: `drug_name`, `smiles` and `concentration`, all three
 - CRISPR knockdowns: `gene_knockdown`
 - Cytokines: `cytokine`
 - Clinical treatments: `treatment`
@@ -559,7 +559,9 @@ curl -sS -X POST https://api.japanfold.aiand.com/v1/perturbations \
     "control_dataset": "tahoe",
     "cell_idx": 0,
     "requests": [
-      {"id": "tram_50nm", "drug_name": "Trametinib", "concentration": "0.05 uM"},
+      {"id": "tram_50nm", "drug_name": "Trametinib",
+       "smiles": "CC1=C2C(=C(N(C1=O)C)NC3=C(C=C(C=C3)I)F)C(=O)N(C(=O)N2C4=CC(=CC=C4)NC(=O)C)C5CC5",
+       "concentration": "0.05 uM"},
       {"id": "tp53_kd", "gene_knockdown": "TP53"}
     ],
     "decoder": "tahoe",
