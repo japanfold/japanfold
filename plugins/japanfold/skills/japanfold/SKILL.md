@@ -155,6 +155,14 @@ curl -s "${H[@]}" -X POST $BASE/v1/jobs -H 'Content-Type: application/json' -d '
 }'
 ```
 
+**A protein chain can be named by UniProt accession instead of pasted.** Wherever a
+protein sequence goes (a bare `input`, a FASTA protein record, a YAML `protein:` chain,
+BoltzGen `entities:`, AF2-IG `binder: sequence:`, or an embedding input), `uniprot:P69905`
+(with optional isoform like `uniprot:P04637-2`) is fetched from UniProt by the server,
+checked like a paste and recorded on the job's `fetched` field. Never type a known
+protein's residues from memory; use `uniprot:ACC` for protein sequences, and `pdb:1ABC`
+or `afdb:P69905` for target structures (coordinates).
+
 **Many separate proteins** (a screen, a list of candidates) go in ONE job as an `input`
 list, one entry each. Records inside a single `input` string are chains of one complex, so never
 paste a screen there. Each target gets its own structure, `<name>.pdb` with
