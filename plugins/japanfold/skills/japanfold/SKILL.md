@@ -326,6 +326,7 @@ at the model's `param_max`.
   you. ESMFold-2 is the exception: omitted means fast for it, and `"fast": false` runs its
   normal mode.
 - `GET /v1/models` lists every model, protocol, parameter, and the current limits.
+- `GET /v1/models/<id>` answers one of them, with only the `params` that model takes.
 
 ## Design binders
 
