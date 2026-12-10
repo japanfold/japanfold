@@ -329,6 +329,7 @@ at the model's `param_max`.
   normal mode.
 - `GET /v1/models` lists every model, protocol, parameter, and the current limits.
 - `GET /v1/models/<id>` answers one of them, with only the `params` that model takes.
+- **Private / organization models.** Accounts may also have private models not listed in this public skill. Call `GET /v1/models` with the user's `Authorization` header (or `japanfold models` / MCP `list_models`) to discover every model, protocol, capability, and parameter available to that account, then submit them with the same `POST /v1/jobs` flow. If a model advertises `"cfg"` in `caps`, it also accepts classifier-free guidance parameters (`guidance_w`, `cfg_weights`, `ablate_channels`, `cond_spec`, `cond_values`) in `params`.
 
 ## Design binders
 
