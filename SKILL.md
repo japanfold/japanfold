@@ -512,6 +512,12 @@ Boltz-2: interface `iptm` > 0.5, fold `complex_plddt` > 0.7. Download a single
 structure from its artifact `url`, or the whole bundle from `…/archive`. A succeeded
 `GET /v1/jobs/{id}` also carries `download`, one shell command for every file.
 
+**Which checkpoint ran.** A finished job (and its results) carries `weights`: one
+entry per checkpoint file it loaded, with the Hugging Face `repo` and commit `revision`, or
+the file's `url` and `sha256`. When the user asks which model version produced a result,
+or wants it reproducible, report or save this list beside the job's `params.seed`; never
+answer "main" or "latest". `GET /v1/models` has the same per model.
+
 **Confidence matrices.** With `write_pae: true` each target also has an artifact of type
 `pae`, `<name>_pae.npz` (compressed numpy, about 11 MB at 1,024 tokens), and one of type
 `pae_sidecar`, `<name>_pae.json`. All arrays are the top-ranked structure's, on one token
