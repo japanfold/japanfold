@@ -133,7 +133,8 @@ cat job.json                                  # -> {"status":"succeeded|failed|c
 #    A succeeded job that carries `partial` delivered less than it was asked for (a design
 #    shard or a target failed): tell the user `partial.delivered` of `partial.requested`.
 curl -s "${H[@]}" $BASE/v1/jobs/$JOB/results
-curl -fsLOJ "${H[@]}" $BASE/v1/jobs/$JOB/archive        # zip: structures + results.json
+curl -fsL "${H[@]}" -o $JOB.zip $BASE/v1/jobs/$JOB/archive   # zip: structures + results.json
+python3 -m zipfile -e $JOB.zip $JOB/       # unzip it: hand the user the .cif/.pdb files, not the zip
 curl -fsL "${H[@]}" -o "$F" "$BASE/v1/jobs/$JOB/artifacts/$F"  # one file named in results; -L follows to storage
 
 # Past jobs, newest first; ?status=failed lists only failures, each with its `error`.
